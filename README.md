@@ -98,3 +98,7 @@ Initial set up of MongoDB database:
 - access the mongo shell with `docker exec -it mongodb_dockerhub mongosh -u admin -p secret`
 - run command, `show dbs` within the mongo shell to see a list of databases
 - type `exit` to quit the shell after you confirm it is working
+
+## Outcome
+
+![Completed assignment image of the About Us page.](/about_us.jpg)

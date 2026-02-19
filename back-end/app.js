@@ -2,6 +2,8 @@ require('dotenv').config({ silent: true }) // load environmental variables from 
 const express = require('express') // CommonJS import style!
 const morgan = require('morgan') // middleware for nice logging of incoming HTTP requests
 const cors = require('cors') // middleware for enabling CORS (Cross-Origin Resource Sharing) requests.
+const path = require("path")
+const aboutRoute = require("./about")
 const mongoose = require('mongoose')
 
 const app = express() // instantiate an Express object
@@ -11,6 +13,8 @@ app.use(cors()) // allow cross-origin resource sharing
 // use express's builtin body-parser middleware to parse any data included in a request
 app.use(express.json()) // decode JSON-formatted incoming POST data
 app.use(express.urlencoded({ extended: true })) // decode url-encoded incoming POST data
+app.use("/public", express.static(path.join(__dirname, "public")))
+app.use("/api/about", aboutRoute)
 
 // connect to database
 mongoose
